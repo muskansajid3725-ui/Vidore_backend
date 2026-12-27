@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>Vidora — Video Downloader</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--panel2:#0c1423;--line:#263550;--text:#f3f6ff;--muted:#9aa9c2;--blue:#557cff;--cyan:#54d6e8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#1c2d52 0,transparent 48%),var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);display:flex;flex-direction:column}
+header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1100px)/2))}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:1.6px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#557cff,#43c9db);display:grid;place-items:center;box-shadow:0 8px 28px #4169e155}.logo svg{width:21px}
+.status{font-size:11px;color:#6ce2b2;border:1px solid #245d4c;background:#102b27;padding:7px 10px;border-radius:30px;letter-spacing:1px}
+main{width:min(760px,calc(100% - 32px));margin:76px auto 60px;flex:1}.eyebrow{text-align:center;color:#80a0ff;font-size:12px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase}
+h1{text-align:center;font-size:clamp(34px,7vw,56px);line-height:1.08;letter-spacing:-1.8px;margin:16px 0 13px}.gradient{background:linear-gradient(90deg,#fff,#8db3ff 55%,#63d9e6);background-clip:text;color:transparent}
+.sub{text-align:center;color:var(--muted);line-height:1.7;margin:0 auto 34px;max-width:530px;font-size:15px}
+.panel{background:linear-gradient(160deg,#15213a,#101827 70%);border:1px solid #344565;border-radius:22px;padding:22px;box-shadow:0 24px 80px #0006}
+label{display:block;font-size:13px;font-weight:650;margin:0 0 11px;color:#dce6fa}
+.inputrow{display:flex;gap:10px}.urlbox{display:flex;align-items:center;gap:10px;flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:0 14px}.urlbox svg{width:18px;flex:none;color:#8fa4c9}
+input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:inherit;padding:16px 0;font-size:14px}input::placeholder{color:#71819d}
+button{border:0;border-radius:13px;background:linear-gradient(135deg,#557cff,#4164db);color:white;font-weight:750;padding:0 21px;font-size:14px;cursor:pointer;box-shadow:0 8px 24px #4169e144}button:hover{filter:brightness(1.1)}button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.hint{font-size:12px;color:#8595b0;margin:12px 2px 0;line-height:1.5}
+.platforms{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px 0 0}.platform{display:flex;align-items:center;gap:7px;color:#aebbd1;background:#111a2b;border:1px solid #24334d;border-radius:30px;padding:9px 13px;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:#64748b}
+.result{display:none;margin-top:16px;padding:16px;border:1px solid #334563;border-radius:15px;background:#0d1728}.result.show{display:block}.result strong{display:block;margin-bottom:6px}.result p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:42px}.feature{border:1px solid #ffffff12;background:#ffffff06;border-radius:15px;padding:17px}.feature b{display:block;font-size:13px;margin:10px 0 5px}.feature p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}.ico{font-size:19px}
+footer{text-align:center;color:#64738c;font-size:11px;padding:22px;border-top:1px solid #ffffff0c}
+@media(max-width:560px){header{height:66px}main{margin-top:54px}.panel{padding:16px}.inputrow{flex-direction:column}.urlbox{width:100%}button{height:49px}.features{grid-template-columns:1fr}.feature{display:grid;grid-template-columns:30px 1fr;column-gap:10px}.feature .ico{grid-row:span 2}.feature b{margin:0 0 4px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></div>VIDORA</div><div class="status">● READY</div></header>
+<main>
+<div class="eyebrow">Simple · Fast · Clean</div>
+<h1>Video downloader,<br><span class="gradient">made simple.</span></h1>
+<p class="sub">Paste a video link to check available, authorized ways to save it in the best supported quality.</p>
+<section class="panel">
+<label for="videoUrl">Paste your video link</label>
+<div class="inputrow"><div class="urlbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71"/></svg><input id="videoUrl" type="url" placeholder="https://example.com/video" autocomplete="url"></div><button id="fetchBtn" type="button">Check link&nbsp; →</button></div>
+<p class="hint">Works as a front-end demo. Download options depend on the platform, your rights to the video, and its permitted download methods.</p>
+<div class="result" id="result" role="status" aria-live="polite"><strong id="resultTitle">Link checked</strong><p id="resultText"></p></div>
+<div style="margin-top:18px;padding-top:18px;border-top:1px solid #263550">
+<label for="fileUrl">Owner-provided video file URL</label>
+<div class="inputrow"><div class="urlbox"><input id="fileUrl" type="url" placeholder="https://files.example.com/your-video.mp4"></div><button id="downloadFileBtn" type="button">Download file ↓</button></div>
+<p class="hint">মালিকের দেওয়া সরাসরি HTTPS MP4/WebM/MOV/M4V ফাইল লিংক দিন। YouTube watch/share link এখানে কাজ করবে না।</p>
+<div class="result" id="fileResult"><strong id="fileResultTitle"></strong><p id="fileResultText"></p></div>
+</div>
+</section>
+<div class="platforms"><span class="platform"><i class="dot"></i>YouTube</span><span class="platform"><i class="dot"></i>Facebook</span><span class="platform"><i class="dot"></i>Instagram</span><span class="platform"><i class="dot"></i>TikTok</span></div>
+<div class="features"><article class="feature"><span class="ico">✦</span><b>Quality options</b><p>Show only formats that an authorized source makes available.</p></article><article class="feature"><span class="ico">⌁</span><b>Clean experience</b><p>A responsive interface for phones, tablets, and desktops.</p></article><article class="feature"><span class="ico">⬇</span><b>Direct saving</b><p>Connect approved download sources in the backend phase.</p></article></div>
+</main>
+<footer>VIDORA · Use downloads only when you have permission.</footer>
+<script>
+     
+const API_BASE = "https://vidore-backend.onrender.com";
+
+const input = document.getElementById("videoUrl");
+const result = document.getElementById("result");
+const title = document.getElementById("resultTitle");
+const message = document.getElementById("resultText");
+const button = document.getElementById("fetchBtn");
+
+function show(titleText, messageText) {
+  result.classList.add("show");
+  title.textContent = titleText;
+  message.textContent = messageText;
+}
+
+button.addEventListener("click", async () => {
+  const url = input.value.trim();
+
+  if (!url) {
+    return show("Paste a video link", "প্রথমে একটি YouTube ভিডিও লিংক পেস্ট করুন।");
+  }
+
+  button.disabled = true;
+  button.textContent = "Checking...";
+
+  try {
+    const response = await fetch(
+      `${API_BASE}/api/youtube/resolve`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ url })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.ok) {
+      return show(
+        "Could not fetch video",
+        data.message || "ভিডিওর তথ্য পাওয়া যায়নি।"
+      );
+    }
+
+    show(
+      data.title || "YouTube video found",
+      `Channel: ${data.channelTitle || "Unknown"}`
+    );
+
+    // Remove previous preview
+    const oldMedia = document.getElementById("vidoraMedia");
+    if (oldMedia) oldMedia.remove();
+
+    // Create video information and preview
+    const media = document.createElement("div");
+    media.id = "vidoraMedia";
+    media.style.marginTop = "15px";
+
+    // Thumbnail
+    if (data.thumbnail) {
+      const img = document.createElement("img");
+      img.src = data.thumbnail;
+      img.alt = "Video thumbnail";
+      img.style.width = "100%";
+      img.style.borderRadius = "12px";
+      img.style.marginBottom = "12px";
+      media.appendChild(img);
+    }
+
+    // YouTube preview
+    if (data.embedUrl) {
+      const frame = document.createElement("iframe");
+      frame.src = data.embedUrl;
+      frame.title = "YouTube video preview";
+      frame.style.width = "100%";
+      frame.style.aspectRatio = "16 / 9";
+      frame.style.border = "0";
+      frame.style.borderRadius = "12px";
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      frame.allowFullscreen = true;
+      media.appendChild(frame);
+    }
+
+    result.appendChild(media);
+
+  } catch (error) {
+    show(
+      "Backend not connected",
+      "Backend URL অথবা CORS configuration পরীক্ষা করুন।"
+    );
+  } finally {
+    button.disabled = false;
+    button.textContent = "Check link →";
+  }
+});
+
+const fileInput = document.getElementById("fileUrl");
+
+document.getElementById("downloadFileBtn").addEventListener("click", () => {
+  const box = document.getElementById("fileResult");
+  const title = document.getElementById("fileResultTitle");
+  const msg = document.getElementById("fileResultText");
+
+  let u;
+
+  try {
+    u = new URL(fileInput.value.trim());
+  } catch {
+    box.classList.add("show");
+    title.textContent = "Invalid file URL";
+    msg.textContent = "মালিকের দেওয়া সঠিক HTTPS ভিডিও ফাইল লিংক দিন।";
+    return;
+  }
+
+  if (
+    u.protocol !== "https:" ||
+    !/\.(mp4|webm|mov|m4v)$/i.test(u.pathname) ||
+    /(^|\.)youtube\.com$|(^|\.)youtu\.be$/i.test(u.hostname)
+  ) {
+    box.classList.add("show");
+    title.textContent = "Unsupported link";
+    msg.textContent = "সরাসরি HTTPS MP4/WebM/MOV/M4V ফাইলের লিংক দিন।";
+    return;
+  }
+
+  const a = document.createElement("a");
+  a.href = u.href;
+  a.download = "";
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  box.classList.add("show");
+  title.textContent = "Download requested";
+  msg.textContent = "ফাইল হোস্টের অনুমতি অনুযায়ী ডাউনলোড শুরু হবে।";
+});
+
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter") button.click();
+});
+
+</script>
+</body>
+</html>
