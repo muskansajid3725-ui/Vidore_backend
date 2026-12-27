@@ -125,6 +125,7 @@ button.addEventListener("click", async () => {
     if (data.embedUrl) {
       const frame = document.createElement("iframe");
       frame.src = data.embedUrl;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
       frame.title = "YouTube video preview";
       frame.style.width = "100%";
       frame.style.aspectRatio = "16 / 9";
